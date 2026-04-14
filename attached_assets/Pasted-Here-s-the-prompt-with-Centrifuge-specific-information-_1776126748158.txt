@@ -1,0 +1,33 @@
+Here's the prompt with Centrifuge-specific information filled in:
+
+SECTION C — BUILD INSTRUCTIONS (Textbook-Grounded)
+Build a functional governance improvement prototype for Centrifuge that addresses the institutional deficiencies diagnosed above. The prototype must conform to the following textbook requirements:
+C.1 — Reputation Layer (Ch. 6): Per Calcaterra & Kaal Ch. 6, reputation — not money — is the proper incentive for decentralized cooperation. Reputation transforms single-stage zero-sum interactions into repeated positive-sum games where cooperation becomes the dominant strategy.
+Build:
+Multiple reputation token types, one per contribution category relevant to this DAO (e.g., protocol development commits, governance proposal authorship, security audit participation, RWA pool curation/management, DeFi integration building, community education and RWA Summit organizing).
+On-chain verifiable reputation history for each participant using public key cryptography, preserving anonymity while enabling trust verification.
+Reputation decay for inactivity (configurable decay rate).
+Reputation-weighted voting where long-term contributors have proportionally greater influence than recent CFG token purchasers.
+A game-theory visualization showing how the reputation mechanism changes the payoff matrix from defection-dominant to cooperation-dominant.
+C.2 — Tripartite Governance (Ch. 7): Per Calcaterra & Kaal Ch. 7, DAO governance requires three branches modeled on constitutional separation of powers:
+Build:
+Executive module (hard protocols): Automated enforcement rules — staking penalties, quorum requirements (currently 4,000,000 CFG for Snapshot votes), 48-hour timelocks (matching the existing Root contract timelock), automatic rejection of proposals that fail security or compliance thresholds. These execute without human intervention.
+Legislative module (soft protocols): Proposal lifecycle from temperature check → 14-day community discussion (matching the existing CP0 template forum period) → 7-day formal vote → hard-protocol ratification. Include amendment procedures for modifying existing protocols, structured to replace the currently paused governance with a reactivated and improved system per the CP171 reinstatement pathway.
+Judicial module: On-chain appeals process for contested governance decisions, dispute resolution mechanisms, and an escalation pathway.
+Anti-whale protections consistent with Ch. 6 reputation-weighted voting (cap maximum voting power regardless of CFG token holdings).
+C.3 — Financial Coherence (Ch. 8): Per Calcaterra & Kaal Ch. 8, decentralized finance requires incentive alignment between token holders and active contributors, plus stablecoin integration for operational stability.
+Build:
+Tokenomics simulation modeling the current emission schedule (3% annual inflation on 691.8M total supply, with 100M incentive tokens vesting linearly through April 2029, and team allocation vesting through March 2030) and its effects on supply/price over 12, 24, and 60 months.
+Alternative staking mechanics that reward contribution-based reputation (Ch. 6) rather than capital lockup alone.
+Treasury runway calculator with revenue diversification analysis (currently the treasury is funded primarily through inflationary CFG emissions and the 24% ecosystem allocation; the calculator should model alternative revenue streams such as protocol fees from the $2B+ tokenized asset base).
+Stablecoin integration for contributor compensation and operational expenses (leveraging Centrifuge's existing USDC/USDT vault infrastructure across 9 chains).
+C.4 — Historiographic Transparency (Ch. 9): Per Calcaterra & Kaal Ch. 9, trustworthy decentralized marketplaces require verifiable information repositories.
+Build:
+Unified governance history aggregating all decisions (including the legacy CP0-CP171 proposal history from the centrifuge/cps GitHub repository), treasury transactions, and contributor activities into a single searchable timeline.
+Cryptographically verifiable records with on-chain anchoring.
+Institutional analytics showing governance participation trends, treasury growth, and contributor retention over time (including pre-pause and post-pause comparison metrics to evaluate the CP171 governance pause impact).
+C.5 — Transcendental Unifying Values (Ch. 10): Per Calcaterra & Kaal Ch. 10, long-term DAO stability requires shared goals beyond formal protocol.
+Build:
+Mission and core values displayed prominently in the governance interface (Centrifuge's founding mission: bringing finance onchain to reduce intermediary reliance, lower costs for small and medium enterprises, and create open, transparent, and efficient access to asset financing).
+A values-alignment score for each governance proposal, requiring authors to articulate how their proposal serves Centrifuge's stated mission of democratizing access to real-world asset financing and growing protocol adoption and CFG value.
+A values-drift detector that flags when governance decisions deviate from founding principles over time (calibrated to detect drift such as the CP171 centralization trade-off, where execution speed was prioritized over distributed governance — a decision the detector would flag for community review).

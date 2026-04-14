@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrifuge DAO Scorecard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #0e1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --orange: #db6d28;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem;
+    line-height: 1.6;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--accent), #a371f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header .subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  .total-score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .total-score .number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: var(--yellow);
+  }
+
+  .total-score .label {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+  }
+
+  thead th {
+    background: var(--surface);
+    color: var(--accent);
+    padding: 0.75rem 0.6rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+  }
+
+  thead th:nth-child(2) { text-align: center; width: 60px; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--accent-glow); }
+
+  tbody td {
+    padding: 0.7rem 0.6rem;
+    vertical-align: top;
+  }
+
+  tbody td:first-child {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text);
+    min-width: 130px;
+  }
+
+  tbody td:nth-child(2) {
+    text-align: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .score-high { color: var(--green); }
+  .score-mid { color: var(--yellow); }
+  .score-low { color: var(--orange); }
+  .score-crit { color: var(--red); }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin: 2rem 0 1rem;
+    color: var(--accent);
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+
+  .insight-card h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .insight-card.weakness h3 { color: var(--red); }
+  .insight-card.strength h3 { color: var(--green); }
+
+  .insight-card p {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .insight-card .cat {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .footnote {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 1rem; }
+    .insight-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Centrifuge DAO Scorecard</h1>
+  <div class="subtitle">Evaluated against Calcaterra, Craig &amp; Kaal, <em>Decentralization: Technology's Impact on Organizational and Societal Structure</em> (De Gruyter, 2021)</div>
+  <div class="subtitle" style="margin-top:0.3rem;">Sources: docs.centrifuge.io &bull; github.com/centrifuge/protocol &bull; April 2026</div>
+  <div class="total-score">
+    <div class="number">62</div>
+    <div class="label">out of 130<br>Overall Score</div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Score</th>
+      <th>Evidence-Based Justification</th>
+      <th>Textbook Standard Reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Decentralization</td>
+      <td class="score-low">3</td>
+      <td>Per CP171 (Nov 2025), active DAO governance has been <strong>paused</strong> and execution transferred to the Centrifuge Network Foundation (CNF) board—a six-person body that includes multiple Centrifuge Labs co-founders. Protocol admin is mediated through multisig Safe wallets (Protocol Guardian and Ops Guardian), not token-holder voting. While the DAO retains a dormant reinstatement process, day-to-day power concentration in a foundation board and a single service provider (Centrifuge Labs) represents significant centralization.</td>
+      <td>Calcaterra et al. define decentralization as the diffusion of decision-making authority across participants to reduce single points of control (Ch. 2–3). A paused DAO with foundation-board execution falls well short of the distributed governance ideal, even if token holders retain a latent veto right.</td>
+    </tr>
+    <tr>
+      <td>2. Attack Resistance</td>
+      <td class="score-mid">7</td>
+      <td>The protocol has undergone 24 security reviews (Spearbit, Blackthorn, Sherlock) with zero exploits since 2019 mainnet launch. A $250K bug bounty is live on Cantina. The immutable core codebase is locked behind a 48-hour timelock for any privilege escalation, and the Protocol Guardian multisig includes third-party Cantina signers. A global pause mechanism can halt cross-chain messaging instantly.</td>
+      <td>The textbook identifies economic cost-of-attack and layered security (audits, timelocks, multi-sig) as key attack-resistance vectors (Ch. 5). Centrifuge's audit depth and zero-exploit record are strong, though reliance on a small multisig rather than broad staking introduces residual centralization risk.</td>
+    </tr>
+    <tr>
+      <td>3. Governance</td>
+      <td class="score-low">3</td>
+      <td>Governance is currently paused. The prior on-chain system used CFG token voting with proposal templates (CP0) and a 14-day discussion period followed by 7-day Snapshot votes requiring 4M CFG quorum. However, CP171 explicitly justifies pausing governance to "eliminate execution bottlenecks" and delegates power to the CNF board. No active proposal, quorum, or voting mechanism is operational. The reinstatement path exists but requires community-initiated effort to reactivate.</td>
+      <td>Calcaterra et al. emphasize sustainable governance requires ongoing participatory mechanisms that prevent tyranny of the majority and preserve minority voice (Ch. 4). A voluntarily paused system, however well-intentioned, cannot score well on governance sustainability criteria because it is not actively functioning.</td>
+    </tr>
+    <tr>
+      <td>4. Fundraising</td>
+      <td class="score-mid">6</td>
+      <td>CFG has a total supply of 691.8M tokens with a 3% annual inflation accruing to the treasury. CP149 minted 115M new tokens with 100M vesting linearly through April 2029 for ecosystem incentives. Token allocations are diversified: 24% ecosystem, 14% team (vesting through March 2030), 12% locked incentives, and 50% released/circulating. The foundation manages the treasury with public dashboards.</td>
+      <td>The textbook evaluates fundraising on mechanism diversity, treasury sustainability, and transparent management (Ch. 6). Centrifuge scores adequately with an inflation-funded treasury and structured vesting, though the fundraising model is almost entirely token-based with limited evidence of diversified revenue streams (protocol fees, etc.).</td>
+    </tr>
+    <tr>
+      <td>5. Payment System</td>
+      <td class="score-high">8</td>
+      <td>The protocol features comprehensive smart-contract-automated payment flows: ERC-4626 synchronous vaults, ERC-7540 asynchronous request-based vaults, ERC-7575 multi-asset vaults, cross-chain burn-and-mint token transfers, on-chain double-entry bookkeeping, and on/off-ramp manager contracts. Multiple payment assets (USDC, USDT) are supported across 9 chains, with automated NAV calculation and price oracle propagation.</td>
+      <td>Calcaterra et al. highlight that effective DAO payment systems must enable automated, trustless value transfer among participants with minimal friction (Ch. 7). Centrifuge's standards-compliant vault system with multi-chain, multi-asset support and on-chain accounting represents a mature payment infrastructure.</td>
+    </tr>
+    <tr>
+      <td>6. Regulatory Compliance</td>
+      <td class="score-high">8</td>
+      <td>The Centrifuge Network Foundation is a registered non-profit entity with a board that includes legal governance experts (Glenn Kennedy—Cayman foundation governance; Laura Birrell—VASP builder and former GC of a FTSE 250 company; Eli Cohen—CLO with 25+ years in financial services law). Transfer hooks enable compliance logic (FreezeOnly, FullRestrictions, RedemptionRestrictions). The protocol supports permissioned investment funds with investor whitelisting. Institutional partners include Apollo, Janus Henderson, and S&P Dow Jones Indices.</td>
+      <td>The textbook requires DAOs to have legal entity wrappers, jurisdictional recognition, and mechanisms to interact with off-chain legal systems (Ch. 8). Centrifuge's foundation structure, CLO-led legal strategy, and configurable compliance hooks (KYC/AML-compatible transfer restrictions) demonstrate strong regulatory positioning.</td>
+    </tr>
+    <tr>
+      <td>7. Work to Earn</td>
+      <td class="score-low">4</td>
+      <td>Centrifuge Labs is the primary development entity, operating as a fully remote team with defined C-suite roles. The GitHub repo (1,091 commits, 9 contributors) is open-source, and community contribution is invited via Discord and GitHub. However, there is no documented bounty program, grants program, or structured contributor pathway for community members. The ecosystem incentive tokens (CP149) are managed by the foundation, not distributed through merit-based work mechanisms.</td>
+      <td>Calcaterra et al. define work-to-earn as merit-based contribution pathways with reputation accrual and upward mobility (Ch. 9). Centrifuge's contribution model is effectively a traditional company (Centrifuge Labs) with open-source code, lacking the structured bounty/grant/reputation systems that characterize DAO-native work-to-earn models.</td>
+    </tr>
+    <tr>
+      <td>8. Impact Creation</td>
+      <td class="score-mid">6</td>
+      <td>Centrifuge's stated mission is to reduce barriers for small and medium enterprises to access financing by eliminating intermediaries through tokenization. Over $2B in real-world assets have been tokenized. The project co-founded the Tokenized Asset Coalition alongside Circle and Coinbase, and organized the RWA Summit to advance the tokenized asset industry. Centrifuge Prime onboards DeFi-native organizations like Frax and Gnosis to RWA portfolios.</td>
+      <td>The textbook assesses impact creation through measurable social/economic outcomes and public-goods contributions (Ch. 10). Centrifuge's $2B+ TVL and mission to democratize asset financing represent meaningful financial-inclusion impact, though specific social/environmental metrics and community education programs are not prominently documented.</td>
+    </tr>
+    <tr>
+      <td>9. Chain Agnosticism</td>
+      <td class="score-high">9</td>
+      <td>The protocol is deployed on 9 blockchains (Ethereum, Base, Arbitrum, Avalanche, Plume, BSC, Optimism, HyperEVM, Monad) with IDs allocated for Solana, Stellar, and Pharos. The hub-and-spoke architecture allows any chain to serve as hub while distributing tokens across multiple spokes. Cross-chain messaging uses a MultiAdapter pattern with four independent bridge adapters: LayerZero, Chainlink CCIP, Axelar, and Wormhole. Token deployments exist on both EVM and non-EVM chains (Solana, Stellar).</td>
+      <td>Calcaterra et al. evaluate chain agnosticism on cross-chain deployment capability, bridge diversity, and avoidance of single-chain lock-in (Ch. 11). Centrifuge's 9-chain deployment with 4 independent bridge adapters and non-EVM support (Solana, Stellar) is near-best-in-class for multi-chain interoperability.</td>
+    </tr>
+    <tr>
+      <td>10. Consulting</td>
+      <td class="score-mid">5</td>
+      <td>Centrifuge positions itself as institutional infrastructure, with Centrifuge Labs providing integration support for partners like Apollo, Janus Henderson, and S&P Dow Jones. The SDK, API, and developer documentation enable third-party builders to customize tokenized products. Centrifuge Prime was built to help DAOs onboard RWA portfolios. However, there is no documented consulting service, governance-design advisory, or formalized ecosystem knowledge-sharing program for other DAOs.</td>
+      <td>The textbook values DAOs that provide governance-design guidance and smart-contract deployment support to the broader ecosystem (Ch. 12). Centrifuge offers strong developer tooling and institutional onboarding but lacks a formal consulting or advisory arm for DAO governance design specifically.</td>
+    </tr>
+    <tr>
+      <td>11. Agent Integration</td>
+      <td class="score-crit">1</td>
+      <td>No documentation exists regarding autonomous AI agent integration in governance or operations. The protocol's modular manager system (NAVManager, SimplePriceManager, etc.) could theoretically support agent-driven operations, and the permissioned role system (ward pattern) could serve as an authentication framework. However, there is no explicit agent delegation framework, authentication protocol for agents, or risk controls for agent behavior documented anywhere in the protocol docs or GitHub.</td>
+      <td>Calcaterra et al. identify agent integration as an emerging criterion requiring explicit capacity for autonomous agents in governance or operations, with authentication and delegation frameworks (Ch. 13). Centrifuge has zero documented capability here, though its modular architecture provides a potential foundation.</td>
+    </tr>
+    <tr>
+      <td>12. AI Alignment</td>
+      <td class="score-crit">1</td>
+      <td>There are no mechanisms documented for ensuring AI agent decisions conform to DAO values, no bias auditing, no human-override safeguards specific to AI, and no transparency requirements for agent reasoning. The protocol's existing access control (ward pattern, multisig guardians, timelocks) could serve as human-override infrastructure, but none of it is designed or documented with AI alignment in mind.</td>
+      <td>The textbook requires mechanisms ensuring AI agent conformity with collective values, bias auditing, and human-override safeguards (Ch. 14). Centrifuge has no AI alignment provisions whatsoever—this is an entirely unaddressed domain.</td>
+    </tr>
+    <tr>
+      <td>13. Operational Scalability</td>
+      <td class="score-mid">6</td>
+      <td>The hub-and-spoke architecture inherently supports scalability: each pool selects its own hub chain, distributing load across networks. Monolithic immutable core contracts with one-click deployment of tokens and vaults enable rapid scaling to new chains. Cross-chain message routing through the MultiAdapter/Gateway system handles growing transaction volumes. The protocol has scaled to $2B+ TVL across 9 chains. However, governance scalability is untested since governance is paused, and multi-agent coordination capabilities are not documented.</td>
+      <td>Calcaterra et al. define operational scalability as the ability to handle growing participants, throughput, and coordination without degrading performance or governance integrity (Ch. 15). Centrifuge's technical scalability is strong, but governance scalability is entirely untested given the pause, and multi-agent coordination is absent.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="section-title">Top 3 Weaknesses</h2>
+<div class="insight-grid">
+  <div class="insight-card weakness">
+    <h3>Agent Integration — Score: 1/10</h3>
+    <p><span class="cat">Centrifuge has zero documented AI agent integration capabilities</span>—no authentication protocols for agents, no delegation frameworks, and no risk controls for autonomous agent behavior, leaving this as an entirely unaddressed domain.</p>
+  </div>
+  <div class="insight-card weakness">
+    <h3>AI Alignment — Score: 1/10</h3>
+    <p><span class="cat">No mechanisms exist to ensure AI decisions align with DAO values</span>—there is no bias auditing, no agent reasoning transparency, and no AI-specific human-override safeguards, reflecting the absence of any AI governance framework.</p>
+  </div>
+  <div class="insight-card weakness">
+    <h3>Decentralization (tie with Governance) — Score: 3/10</h3>
+    <p><span class="cat">Active DAO governance was voluntarily paused via CP171</span>, concentrating decision-making in a six-person foundation board and a single service-provider company, which fundamentally contradicts the distributed power distribution that defines decentralized governance.</p>
+  </div>
+</div>
+
+<h2 class="section-title">Top 3 Strengths</h2>
+<div class="insight-grid">
+  <div class="insight-card strength">
+    <h3>Chain Agnosticism — Score: 9/10</h3>
+    <p><span class="cat">Deployed across 9 EVM chains plus Solana and Stellar</span>, with four independent bridge adapters (LayerZero, Chainlink, Axelar, Wormhole) and a hub-and-spoke architecture that avoids single-chain lock-in—near-best-in-class multi-chain interoperability.</p>
+  </div>
+  <div class="insight-card strength">
+    <h3>Payment System — Score: 8/10</h3>
+    <p><span class="cat">Standards-compliant vault infrastructure (ERC-4626, ERC-7540, ERC-7575)</span> with on-chain double-entry bookkeeping, multi-asset support across chains, and automated NAV/price propagation represents a mature, institutional-grade payment system.</p>
+  </div>
+  <div class="insight-card strength">
+    <h3>Regulatory Compliance — Score: 8/10</h3>
+    <p><span class="cat">A registered foundation entity with experienced legal leadership</span>, configurable compliance hooks (transfer restrictions, investor whitelisting), and institutional partners (Apollo, Janus Henderson, S&P Dow Jones) demonstrate strong off-chain legal integration.</p>
+  </div>
+</div>
+
+<div class="footnote">
+  <strong>Analytical Framework:</strong> Calcaterra, Craig &amp; Kaal, <em>Decentralization: Technology's Impact on Organizational and Societal Structure</em> (De Gruyter, ISBN 9783110673920). Scoring reflects the definitions, standards, and expectations set out in that text.<br>
+  <strong>Data Sources:</strong> docs.centrifuge.io (governance, tokenomics, security, developer docs) and github.com/centrifuge/protocol (codebase, releases, contributors). All evidence current as of April 2026.<br>
+  <strong>Note:</strong> The AI-related categories (11–12) score low across most DAOs in the current ecosystem. Centrifuge's low scores here reflect an industry-wide gap rather than a unique deficiency.
+</div>
+
+</body>
+</html>

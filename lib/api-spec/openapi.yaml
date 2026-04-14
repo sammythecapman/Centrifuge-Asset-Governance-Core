@@ -1,22 +1,30 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Centrifuge DAO Governance Improvement Prototype API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: reputation
+    description: Reputation system operations
+  - name: governance
+    description: Governance proposal operations
+  - name: finance
+    description: Treasury and tokenomics operations
+  - name: history
+    description: Governance history operations
+  - name: values
+    description: Values alignment operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,305 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /reputation/participants:
+    get:
+      operationId: listParticipants
+      tags: [reputation]
+      summary: List all participants with reputation scores
+      responses:
+        "200":
+          description: List of participants
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Participant"
+    post:
+      operationId: createParticipant
+      tags: [reputation]
+      summary: Register a new participant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateParticipantBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Participant"
+
+  /reputation/participants/{address}:
+    get:
+      operationId: getParticipant
+      tags: [reputation]
+      summary: Get participant reputation profile
+      parameters:
+        - name: address
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Participant profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Participant"
+
+  /reputation/leaderboard:
+    get:
+      operationId: getReputationLeaderboard
+      tags: [reputation]
+      summary: Get top participants by reputation
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /governance/proposals:
+    get:
+      operationId: listProposals
+      tags: [governance]
+      summary: List governance proposals
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, active, passed, rejected, executed]
+      responses:
+        "200":
+          description: List of proposals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Proposal"
+    post:
+      operationId: createProposal
+      tags: [governance]
+      summary: Submit a new governance proposal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProposalBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Proposal"
+
+  /governance/proposals/{id}:
+    get:
+      operationId: getProposal
+      tags: [governance]
+      summary: Get a proposal by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Proposal detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Proposal"
+
+  /governance/proposals/{id}/vote:
+    post:
+      operationId: castVote
+      tags: [governance]
+      summary: Cast a reputation-weighted vote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CastVoteBody"
+      responses:
+        "200":
+          description: Vote recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoteResult"
+
+  /governance/simulate-attack:
+    post:
+      operationId: simulateAttack
+      tags: [governance]
+      summary: Simulate a governance attack scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AttackSimulationBody"
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttackSimulationResult"
+
+  /finance/tokenomics:
+    get:
+      operationId: getTokenomics
+      tags: [finance]
+      summary: Get current tokenomics state
+      responses:
+        "200":
+          description: Tokenomics data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenomicsState"
+
+  /finance/simulate:
+    post:
+      operationId: simulateTokenomics
+      tags: [finance]
+      summary: Simulate tokenomics over time
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenomicsSimulationBody"
+      responses:
+        "200":
+          description: Simulation results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenomicsSimulationResult"
+
+  /finance/treasury:
+    get:
+      operationId: getTreasuryStatus
+      tags: [finance]
+      summary: Get treasury runway and health
+      responses:
+        "200":
+          description: Treasury status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TreasuryStatus"
+
+  /history/timeline:
+    get:
+      operationId: getGovernanceTimeline
+      tags: [history]
+      summary: Get governance history timeline
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Timeline events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimelineEvent"
+
+  /history/analytics:
+    get:
+      operationId: getGovernanceAnalytics
+      tags: [history]
+      summary: Get governance participation analytics
+      responses:
+        "200":
+          description: Analytics data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceAnalytics"
+
+  /values/alignment:
+    post:
+      operationId: scoreValuesAlignment
+      tags: [values]
+      summary: Score a proposal's values alignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ValuesAlignmentBody"
+      responses:
+        "200":
+          description: Values alignment score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValuesAlignmentResult"
+
+  /values/drift:
+    get:
+      operationId: getValuesDrift
+      tags: [values]
+      summary: Get values drift analysis over time
+      responses:
+        "200":
+          description: Values drift data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValuesDriftResult"
+
+  /scorecard:
+    get:
+      operationId: getScorecard
+      tags: [health]
+      summary: Get institutional scorecard before/after comparison
+      responses:
+        "200":
+          description: Scorecard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScorecardData"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +338,460 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    Participant:
+      type: object
+      properties:
+        address:
+          type: string
+        alias:
+          type: string
+        totalReputation:
+          type: number
+        reputationByCategory:
+          type: object
+          additionalProperties:
+            type: number
+        votingPower:
+          type: number
+        joinedAt:
+          type: string
+        lastActiveAt:
+          type: string
+        decayRate:
+          type: number
+        contributions:
+          type: integer
+      required: [address, alias, totalReputation, reputationByCategory, votingPower, joinedAt, lastActiveAt, decayRate, contributions]
+
+    CreateParticipantBody:
+      type: object
+      properties:
+        address:
+          type: string
+        alias:
+          type: string
+      required: [address, alias]
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        address:
+          type: string
+        alias:
+          type: string
+        totalReputation:
+          type: number
+        votingPower:
+          type: number
+        topCategory:
+          type: string
+      required: [rank, address, alias, totalReputation, votingPower, topCategory]
+
+    Proposal:
+      type: object
+      properties:
+        id:
+          type: integer
+        cpNumber:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        author:
+          type: string
+        authorAlias:
+          type: string
+        status:
+          type: string
+          enum: [draft, active, passed, rejected, executed]
+        branch:
+          type: string
+          enum: [legislative, executive, judicial]
+        votesFor:
+          type: number
+        votesAgainst:
+          type: number
+        votesAbstain:
+          type: number
+        quorumRequired:
+          type: number
+        quorumReached:
+          type: boolean
+        valuesAlignmentScore:
+          type: number
+        createdAt:
+          type: string
+        votingEndsAt:
+          type: string
+        timelockEndsAt:
+          type: string
+        description_mission:
+          type: string
+      required: [id, cpNumber, title, description, author, authorAlias, status, branch, votesFor, votesAgainst, votesAbstain, quorumRequired, quorumReached, valuesAlignmentScore, createdAt, votingEndsAt]
+
+    CreateProposalBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        branch:
+          type: string
+          enum: [legislative, executive, judicial]
+        author:
+          type: string
+        description_mission:
+          type: string
+      required: [title, description, branch, author, description_mission]
+
+    CastVoteBody:
+      type: object
+      properties:
+        voterAddress:
+          type: string
+        vote:
+          type: string
+          enum: [for, against, abstain]
+        tokenBalance:
+          type: number
+      required: [voterAddress, vote, tokenBalance]
+
+    VoteResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        reputationWeight:
+          type: number
+        effectiveVotingPower:
+          type: number
+        newTotals:
+          $ref: "#/components/schemas/VoteTotals"
+      required: [success, reputationWeight, effectiveVotingPower, newTotals]
+
+    VoteTotals:
+      type: object
+      properties:
+        for:
+          type: number
+        against:
+          type: number
+        abstain:
+          type: number
+        quorumReached:
+          type: boolean
+      required: [for, against, abstain, quorumReached]
+
+    AttackSimulationBody:
+      type: object
+      properties:
+        scenario:
+          type: string
+          enum: [whale_takeover, sybil_attack, flash_loan, low_participation]
+        attackerTokens:
+          type: number
+        numSybilAccounts:
+          type: integer
+      required: [scenario]
+
+    AttackSimulationResult:
+      type: object
+      properties:
+        scenario:
+          type: string
+        attackSuccessWithoutReputation:
+          type: boolean
+        attackSuccessWithReputation:
+          type: boolean
+        attackerEffectivePowerWithout:
+          type: number
+        attackerEffectivePowerWith:
+          type: number
+        defenseScore:
+          type: number
+        explanation:
+          type: string
+        mitigations:
+          type: array
+          items:
+            type: string
+      required: [scenario, attackSuccessWithoutReputation, attackSuccessWithReputation, attackerEffectivePowerWithout, attackerEffectivePowerWith, defenseScore, explanation, mitigations]
+
+    TokenomicsState:
+      type: object
+      properties:
+        totalSupply:
+          type: number
+        circulatingSupply:
+          type: number
+        inflationRate:
+          type: number
+        treasuryBalance:
+          type: number
+        teamVestingRemaining:
+          type: number
+        ecosystemAllocation:
+          type: number
+        incentiveTokensVesting:
+          type: number
+        cfgPrice:
+          type: number
+      required: [totalSupply, circulatingSupply, inflationRate, treasuryBalance, teamVestingRemaining, ecosystemAllocation, incentiveTokensVesting, cfgPrice]
+
+    TokenomicsSimulationBody:
+      type: object
+      properties:
+        months:
+          type: integer
+        inflationRate:
+          type: number
+        protocolFeeRate:
+          type: number
+        tvlGrowthRate:
+          type: number
+        stakingRatio:
+          type: number
+      required: [months, inflationRate]
+
+    TokenomicsSimulationResult:
+      type: object
+      properties:
+        dataPoints:
+          type: array
+          items:
+            $ref: "#/components/schemas/TokenomicsDataPoint"
+        finalState:
+          $ref: "#/components/schemas/TokenomicsState"
+        treasuryRunwayMonths:
+          type: number
+      required: [dataPoints, finalState, treasuryRunwayMonths]
+
+    TokenomicsDataPoint:
+      type: object
+      properties:
+        month:
+          type: integer
+        totalSupply:
+          type: number
+        circulatingSupply:
+          type: number
+        treasuryBalance:
+          type: number
+        cfgPrice:
+          type: number
+        protocolRevenue:
+          type: number
+      required: [month, totalSupply, circulatingSupply, treasuryBalance, cfgPrice, protocolRevenue]
+
+    TreasuryStatus:
+      type: object
+      properties:
+        balance:
+          type: number
+        monthlyBurnRate:
+          type: number
+        runwayMonths:
+          type: number
+        revenueStreams:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueStream"
+        totalMonthlyRevenue:
+          type: number
+      required: [balance, monthlyBurnRate, runwayMonths, revenueStreams, totalMonthlyRevenue]
+
+    RevenueStream:
+      type: object
+      properties:
+        name:
+          type: string
+        monthlyAmount:
+          type: number
+        percentage:
+          type: number
+        type:
+          type: string
+          enum: [inflation, fee, grant, other]
+      required: [name, monthlyAmount, percentage, type]
+
+    TimelineEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        cpNumber:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+          enum: [proposal, treasury, contributor, milestone, pause]
+        date:
+          type: string
+        description:
+          type: string
+        outcome:
+          type: string
+          enum: [passed, rejected, executed, paused, pending]
+        participation:
+          type: number
+        significance:
+          type: string
+          enum: [low, medium, high, critical]
+      required: [id, cpNumber, title, type, date, description, outcome, significance]
+
+    GovernanceAnalytics:
+      type: object
+      properties:
+        totalProposals:
+          type: integer
+        passRate:
+          type: number
+        avgParticipation:
+          type: number
+        activeContributors:
+          type: integer
+        proposalsByMonth:
+          type: array
+          items:
+            type: object
+            properties:
+              month:
+                type: string
+              count:
+                type: integer
+              participation:
+                type: number
+            required: [month, count, participation]
+        prePauseAvgParticipation:
+          type: number
+        postPauseAvgParticipation:
+          type: number
+        institutionalHealthScore:
+          type: number
+      required: [totalProposals, passRate, avgParticipation, activeContributors, proposalsByMonth, prePauseAvgParticipation, postPauseAvgParticipation, institutionalHealthScore]
+
+    ValuesAlignmentBody:
+      type: object
+      properties:
+        proposalTitle:
+          type: string
+        proposalDescription:
+          type: string
+        missionStatement:
+          type: string
+      required: [proposalTitle, proposalDescription, missionStatement]
+
+    ValuesAlignmentResult:
+      type: object
+      properties:
+        overallScore:
+          type: number
+        dimensions:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValuesDimension"
+        flags:
+          type: array
+          items:
+            type: string
+        recommendation:
+          type: string
+      required: [overallScore, dimensions, flags, recommendation]
+
+    ValuesDimension:
+      type: object
+      properties:
+        name:
+          type: string
+        score:
+          type: number
+        rationale:
+          type: string
+      required: [name, score, rationale]
+
+    ValuesDriftResult:
+      type: object
+      properties:
+        currentDriftScore:
+          type: number
+        driftByPeriod:
+          type: array
+          items:
+            $ref: "#/components/schemas/DriftDataPoint"
+        flaggedDecisions:
+          type: array
+          items:
+            $ref: "#/components/schemas/FlaggedDecision"
+        overallAssessment:
+          type: string
+      required: [currentDriftScore, driftByPeriod, flaggedDecisions, overallAssessment]
+
+    DriftDataPoint:
+      type: object
+      properties:
+        period:
+          type: string
+        driftScore:
+          type: number
+        dominantTrend:
+          type: string
+      required: [period, driftScore, dominantTrend]
+
+    FlaggedDecision:
+      type: object
+      properties:
+        cpNumber:
+          type: string
+        title:
+          type: string
+        driftType:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high]
+        explanation:
+          type: string
+      required: [cpNumber, title, driftType, severity, explanation]
+
+    ScorecardData:
+      type: object
+      properties:
+        before:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScorecardItem"
+        after:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScorecardItem"
+        overallBefore:
+          type: integer
+        overallAfter:
+          type: integer
+      required: [before, after, overallBefore, overallAfter]
+
+    ScorecardItem:
+      type: object
+      properties:
+        category:
+          type: string
+        institution:
+          type: string
+        score:
+          type: integer
+        maxScore:
+          type: integer
+        justification:
+          type: string
+        textbookRef:
+          type: string
+        improvement:
+          type: string
+      required: [category, institution, score, maxScore, justification, textbookRef]
